@@ -2,44 +2,44 @@ List of inotify events received for different use cases:
 
 # Parent file
 
-## Updated
+## Parent file: Updated
 
-## Modified
+## Parent file: Modified
 
-## Deleted
+## Parent file: Deleted
 
-## Gone
+## Parent file: Gone
 
 # Parent directory
 
-## Updated
+## Parent directory: Updated
 
-## Deleted
+## Parent directory: Deleted
 
-## Gone
+## Parent directory: Gone
 
 # Child file
 
-## Created
+## Child file: Created
 
-## Updated
+## Child file: Updated
 
-## Modified
+## Child file: Modified
 
-## Moved
+## Child file: Moved
 
-## Deleted
+## Child file: Deleted
 
-## Gone
+## Child file: Gone
 
 # Child directory
 
-## Created
+## Child directory: Created
 
-## Updated
+## Child directory: Updated
 
-## Moved
+## Child directory: Moved
 
-## Deleted
+## Child directory: Deleted
 
-## Gone
+## Child directory: Gone

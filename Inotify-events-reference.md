@@ -1,4 +1,6 @@
-List of inotify events received for different use cases:
+List of inotify events received for different use cases.
+
+These results have been found by using the `tools/inotify_events.py` tool.
 
 # Parent file
 

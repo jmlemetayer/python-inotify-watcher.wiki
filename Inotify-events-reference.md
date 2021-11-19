@@ -37,6 +37,11 @@ Event(wd=1, mask=2048, cookie=0, name='') flags.MOVE_SELF
 # Child file
 
 ## Child file: Created
+```
+Event(wd=1, mask=256, cookie=0, name='file_1') flags.CREATE
+Event(wd=1, mask=32, cookie=0, name='file_1') flags.OPEN
+Event(wd=1, mask=8, cookie=0, name='file_1') flags.CLOSE_WRITE
+```
 
 ## Child file: Updated
 

@@ -2,65 +2,119 @@ List of inotify events received for different use cases:
 
 # Parent file
 
-## Parent file: Updated
+## Self updated
 ```
 Event(wd=1, mask=4, cookie=0, name='') flags.ATTRIB
 ```
 
-## Parent file: Modified
+## Self modified
 ```
 Event(wd=1, mask=32, cookie=0, name='') flags.OPEN
 Event(wd=1, mask=2, cookie=0, name='') flags.MODIFY
 Event(wd=1, mask=8, cookie=0, name='') flags.CLOSE_WRITE
 ```
 
-## Parent file: Deleted
+## Self deleted
 ```
 Event(wd=1, mask=4, cookie=0, name='') flags.ATTRIB
 Event(wd=1, mask=1024, cookie=0, name='') flags.DELETE_SELF
 Event(wd=1, mask=32768, cookie=0, name='') flags.IGNORED
 ```
 
-## Parent file: Gone
+## Self moved
 ```
 Event(wd=1, mask=2048, cookie=0, name='') flags.MOVE_SELF
 ```
 
 # Parent directory
 
-## Parent directory: Updated
+## Self updated
+```
+Event(wd=1, mask=1073741828, cookie=0, name='') flags.ATTRIB flags.ISDIR
+```
 
-## Parent directory: Deleted
+## Self deleted
+```
+Event(wd=1, mask=1024, cookie=0, name='') flags.DELETE_SELF
+Event(wd=1, mask=32768, cookie=0, name='') flags.IGNORED
+```
 
-## Parent directory: Gone
+## Self moved
+```
+Event(wd=1, mask=2048, cookie=0, name='') flags.MOVE_SELF
+```
 
 # Child file
 
-## Child file: Created
+## Child file created
 ```
-Event(wd=1, mask=256, cookie=0, name='file_1') flags.CREATE
-Event(wd=1, mask=32, cookie=0, name='file_1') flags.OPEN
-Event(wd=1, mask=8, cookie=0, name='file_1') flags.CLOSE_WRITE
+Event(wd=1, mask=256, cookie=0, name='new_file') flags.CREATE
+vent(wd=1, mask=32, cookie=0, name='new_file') flags.OPEN
+Event(wd=1, mask=8, cookie=0, name='new_file') flags.CLOSE_WRITE
 ```
 
-## Child file: Updated
+## Child file updated
+```
+Event(wd=1, mask=4, cookie=0, name='file') flags.ATTRIB
+```
 
-## Child file: Modified
+## Child file modified
+```
+Event(wd=1, mask=32, cookie=0, name='file') flags.OPEN
+Event(wd=1, mask=2, cookie=0, name='file') flags.MODIFY
+Event(wd=1, mask=8, cookie=0, name='file') flags.CLOSE_WRITE
+```
 
-## Child file: Moved
+## Child file moved
+```
+Event(wd=1, mask=64, cookie=129035, name='file') flags.MOVED_FROM
+Event(wd=1, mask=128, cookie=129035, name='new_file') flags.MOVED_TO
+```
 
-## Child file: Deleted
+## Child file deleted
+```
+Event(wd=1, mask=512, cookie=0, name='file') flags.DELETE
+```
 
-## Child file: Gone
+## Child file moved outside
+```
+Event(wd=1, mask=64, cookie=129067, name='file') flags.MOVED_FROM
+```
+
+## Child file moved inside
+```
+Event(wd=1, mask=128, cookie=129309, name='new_file') flags.MOVED_TO
+```
 
 # Child directory
 
-## Child directory: Created
+## Child directory created
+```
+Event(wd=1, mask=1073742080, cookie=0, name='new_dir') flags.CREATE flags.ISDIR
+```
 
-## Child directory: Updated
+## Child directory updated
+```
+Event(wd=1, mask=1073741828, cookie=0, name='dir') flags.ATTRIB flags.ISDIR
+```
 
-## Child directory: Moved
+## Child directory moved
+```
+Event(wd=1, mask=1073741888, cookie=129281, name='dir') flags.MOVED_FROM flags.ISDIR
+Event(wd=1, mask=1073741952, cookie=129281, name='new_dir') flags.MOVED_TO flags.ISDIR
+```
 
-## Child directory: Deleted
+## Child directory deleted
+```
+Event(wd=1, mask=1073742336, cookie=0, name='dir') flags.DELETE flags.ISDIR
+```
 
-## Child directory: Gone
+## Child directory moved outside
+```
+Event(wd=1, mask=1073741888, cookie=129282, name='dir') flags.MOVED_FROM flags.ISDIR
+```
+
+## Child directory moved inside
+```
+Event(wd=1, mask=1073741952, cookie=129357, name='new_dir') flags.MOVED_TO flags.ISDIR
+```

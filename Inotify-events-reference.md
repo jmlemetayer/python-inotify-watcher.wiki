@@ -8,6 +8,8 @@ These results have been found by using the `tools/inotify_events.py` tool.
 ```
 Event(wd=1, mask=4, cookie=0, name='') flags.ATTRIB
 ```
+### Actions
+* Trigger the `file_updated` event
 
 ## Self modified
 ```
@@ -15,6 +17,10 @@ Event(wd=1, mask=32, cookie=0, name='') flags.OPEN
 Event(wd=1, mask=2, cookie=0, name='') flags.MODIFY
 Event(wd=1, mask=8, cookie=0, name='') flags.CLOSE_WRITE
 ```
+### Actions
+* The `flags.OPEN` is ignored
+* Trigger the `file_modified` event
+* The `flags.CLOSE_WRITE` is ignored
 
 ## Self deleted
 ```
@@ -34,6 +40,8 @@ Event(wd=1, mask=2048, cookie=0, name='') flags.MOVE_SELF
 ```
 Event(wd=1, mask=1073741828, cookie=0, name='') flags.ATTRIB flags.ISDIR
 ```
+### Actions
+* Trigger the `dir_updated` event
 
 ## Self deleted
 ```
@@ -59,6 +67,8 @@ Event(wd=1, mask=8, cookie=0, name='new_file') flags.CLOSE_WRITE
 ```
 Event(wd=1, mask=4, cookie=0, name='file') flags.ATTRIB
 ```
+### Actions
+* Trigger the `file_updated` event
 
 ## Child file modified
 ```
@@ -66,6 +76,10 @@ Event(wd=1, mask=32, cookie=0, name='file') flags.OPEN
 Event(wd=1, mask=2, cookie=0, name='file') flags.MODIFY
 Event(wd=1, mask=8, cookie=0, name='file') flags.CLOSE_WRITE
 ```
+### Actions
+* The `flags.OPEN` is ignored
+* Trigger the `file_modified` event
+* The `flags.CLOSE_WRITE` is ignored
 
 ## Child file moved
 ```
@@ -99,6 +113,8 @@ Event(wd=1, mask=1073742080, cookie=0, name='new_dir') flags.CREATE flags.ISDIR
 ```
 Event(wd=1, mask=1073741828, cookie=0, name='dir') flags.ATTRIB flags.ISDIR
 ```
+### Actions
+* Trigger the `dir_updated` event
 
 ## Child directory moved
 ```
